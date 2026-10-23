@@ -9,28 +9,29 @@ This directory permanently archives the full, unedited conversation history and 
 ### 1. Human-Readable Chronological Volumes
 For easy browsing directly in GitHub's web interface, the complete conversation is compiled into four chronologically segmented volumes:
 
-1. [**Volume 1: Foundations, Exploration & Early SOTA (Week 3 to Hybrid v4)**](./chronology/Volume_1_Foundations_and_Hybrid_SOTA.md)
-   - Initial project onboarding, dataset indexing, and pipeline foundation.
-   - Discovery of tautomer canonicalization and the heavy-atom composition hash.
-   - Evolution through Early Hybrid SOTA v1, v2, v3, and v4 ($0.122 \to 0.416$).
-   - Multi-tier analog graph retrieval and precursor mass clustering.
+1. [**Volume 1: Competition Understanding, Foundations & Early Baselines (Sept 28 - Oct 07)**](./chronology/Volume_1_Foundations_and_Early_Baselines.md)
+   - Day 1 onboarding, problem definition, mass spectrometry physics, adducts, and MRR@25 metric.
+   - Dataset schema, 105M PubChem exploration, reference spectral libraries, and tautomer canonicalization.
+   - Initial binned cosine similarity and naive retrieval baselines ($0.036 \to 0.084$).
+   - Discovery of tautomer canonicalization, heavy-atom composition hash, and InChIKey14 stripping ($0.084 \to 0.122 \to 0.173$).
 
-2. [**Volume 2: Championship Iterations & Metric Scaling (v6 to v11.1)**](./chronology/Volume_2_Championship_v6_to_v11.md)
-   - Integration of forward neural simulators (ICEBERG and GLACIER).
-   - Ahmed Berat Özer's v4n/v7c and the Gated PubChem popularity merge.
-   - Pushing the metric ceiling to $0.435 \to 0.446 \to 0.450$.
-   - The multi-engine Rank 1 swap post-mortems and metric invariance proofs.
+2. [**Volume 2: Hybrid SOTA v1-v4 & Graph Analog Propagation (Oct 08 - Oct 14)**](./chronology/Volume_2_Hybrid_SOTA_and_Analog_Propagation.md)
+   - Multi-seed analog graph expansion (4 seeds, 250 analogs) across natural product databases.
+   - Precursor neutral mass clustering with 10 ppm snapping.
+   - 3-tier cascade and adduct surrogate modeling: reaching Hybrid SOTA v4 ($0.416 \to 0.432$).
+   - Integration of Gated PubChem candidate merging and scientific literature popularity priors.
 
-3. [**Volume 3: The AlphaMS Era, Rigorous Post-Mortems & 0.456 Benchmark**](./chronology/Volume_3_AlphaMS_Era_and_PostMortems.md)
-   - Codification of the 12 Championship Problem-Solving Laws and the Anti-Regression Rules.
-   - Post-mortem forensics: AlphaMS Monotonic ($0.456 \to 0.451$) and AlphaMS Pure ($0.456 \to 0.123$).
-   - Tri-Consensus Arbiters and the verified $0.456$ anchor verification.
+3. [**Volume 3: Championship Scaling, Neural Forward Models & Forensic Post-Mortems (Oct 15 - Oct 19)**](./chronology/Volume_3_Championship_ForwardModels_and_PostMortems.md)
+   - Integration of deep forward neural simulators (ICEBERG and GLACIER) and FPNet projections.
+   - Pushing the metric ceiling to $0.435 \to 0.446 \to 0.450 \to 0.456$.
+   - Forensic analysis of regressions: V6 (popularity saturation), V6.1 (untrained graph cleavage), and V11.1 (multi-engine Rank 1 demotions).
+   - The AlphaMS era: AlphaMS Monotonic ($0.456 \to 0.451$), AlphaMS Pure ($0.456 \to 0.123$), and codification of the 12 Championship Problem-Solving Laws.
 
-4. [**Volume 4: The 0.462–0.464 Breakthrough, Sovereign Engineering & Beyond**](./chronology/Volume_4_Breakthrough_0464_and_Sovereign.md)
-   - Dismantling the evidence gap: achieving $0.462$ on public leaderboard.
-   - Adoption of Dmitrii Gluzdov / amrkhalid124 v16 upstream data to score $0.464$.
-   - Building Sovereign 0465 ($0.463$ test run) and proving Engine 2 Rank 2 optimality.
-   - The Rank-1 Uniqueness discovery (Ahmed Berat Özer v25 UNQ) and full forward simulation budget.
+4. [**Volume 4: The 0.462-0.464 SOTA Breakthrough, Sovereign 0465 & Apex v25 UNQ (Oct 20 - Oct 23)**](./chronology/Volume_4_SOTA_Breakthrough_and_Sovereign_Apex.md)
+   - Dismantling the evidence gap: N1 proxy rescoring and factorial shortlists achieving $0.462$ on public leaderboard.
+   - Adoption of Dmitrii Gluzdov / amrkhalid124 v16 upstream data to reach the peak verified benchmark of **`0.464`**.
+   - Sovereign 0465 ($0.463$ test run): proving Engine 2 Rank 2 unconditional placement is mathematically optimal.
+   - The Rank-1 Uniqueness discovery (Ahmed Berat Özer v25 UNQ), lifted 86400s simulation budget, and production staging.
 
 ---
 
