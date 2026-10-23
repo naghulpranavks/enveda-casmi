@@ -1,0 +1,5 @@
+{
+  "summary":  "Updated Kaggle Submission Guide for AlphaMS Sovereign Tri-Brid Pipeline. Includes post-mortem on the 0.025 leaderboard failure, root-cause fixes, dataset preparation without __pycache__, and step-by-step instructions for the Kaggle submission notebook.",
+  "updatedAt":  "2026-10-07T10:49:53.112258500Z",
+  "userFacing":  true
+}
