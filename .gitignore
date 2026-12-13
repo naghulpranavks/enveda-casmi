@@ -33,6 +33,7 @@ test_index.npz
 *.db
 data/
 casmi26-upstream-data-0464/
+*.zip
 
 # ==============================================================================
 # Model Checkpoints & Weights
