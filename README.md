@@ -37,7 +37,6 @@ This repository documents the complete end-to-end engineering journey, code impl
 | `57474570` | 2026-10-21 | **CASMI26 Evidence Gap**: N1 Proxy Scoring & Factorial Shortlist | `0.462` | Breakthrough |
 | `57513029` | 2026-10-22 | **CASMI26 Upstream Data 0464**: E006 Factorial + E2R2 Overlay | **`0.464`** | **Peak Verified SOTA** |
 | `57527275` | 2026-10-22 | CASMI26 Sovereign 0465: Rank-4 Hedging Experiment (E2R2 Monotonicity Proof) | `0.463` | Calibration |
-| — | 2026-10-23 | **CASMI26 Apex v25 UNQ**: Rank-1 Uniqueness Overlay + Full 86400s Budget | — | Archived Experiment |
 
 ---
 
@@ -116,12 +115,13 @@ Every major regression was forensically analyzed and codified permanently in [`L
 
 - [`artifacts/`](./artifacts/): Milestone reports, benchmark evaluations, and master plans produced throughout the competition.
 - [`dist/`](./dist/): Fully self-contained Kaggle submission notebooks:
+  - `casmi26_0531_jn4_v2456/`: Ablation and packaging scripts built on the `0.531` public LB baseline.
   - `casmi26_0464/`: The verified **0.464** SOTA notebook (`casmi26-upstream-data-v16.ipynb`).
-  - `casmi26_apex_v25_unq/`: Production experiment with Rank-1 Uniqueness (`casmi26-apex-v25-unq.ipynb`).
+  - `casmi26_apex_v25_unq/`: Offline experiment with Rank-1 Uniqueness (`casmi26-apex-v25-unq.ipynb`).
   - `casmi26_sovereign_0465/`: Sovereign 0465 monotonic experiment.
   - `casmi26_evidence_gap/`: The verified **0.462** kernel.
   - `alphams_apex/`, `alphams_apex_v2/`: AlphaMS Tri-Consensus kernels (**0.456**).
-  - `archive/championship_sota*/`: Archived championship progression history (`v1`–`v12`).
+  - `archive/`: Archived championship progression history (`championship_sota` and `v2`–`v12`).
 - [`src/`](./src/): Core python modules (tautomer canonicalizer, scoring metrics, feature extractors).
 - [`scripts/`](./scripts/): Validation scripts, Kaggle API output fetchers, diff audits, and candidate analyzers.
 - [`LESSONS_LEARNED.md`](./LESSONS_LEARNED.md): Detailed forensic analysis of all historical regressions.
