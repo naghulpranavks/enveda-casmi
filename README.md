@@ -12,7 +12,7 @@
 ## 📖 Executive Summary & Mission
 In untargeted metabolomics, identifying unknown chemical structures directly from experimental tandem mass spectra ($\text{MS/MS}$) is one of the grand challenges of analytical chemistry and computational biology. 
 
-This repository documents the complete end-to-end engineering journey, code implementations, architectural post-mortems, and verbatim agentic conversation logs developed by **ksnaghulpranav** and **Antigravity**. Our models achieved verified public leaderboard scores from **0.036 up to 0.464**, establishing state-of-the-art retrieval and forward-simulation ranking benchmarks.
+This repository documents the complete end-to-end engineering journey, code implementations, and architectural post-mortems developed by **naghulpranavks**. Our models achieved verified public leaderboard scores from **0.036 up to 0.464**, establishing state-of-the-art retrieval and forward-simulation ranking benchmarks.
 
 ---
 
@@ -20,24 +20,24 @@ This repository documents the complete end-to-end engineering journey, code impl
 
 | Submission Ref | Date | Pipeline / Milestone Description | Public MRR@25 | Status |
 |:---:|:---:|:---|:---:|:---:|
-| `56841004` | 2026-10-05 | Initial Binned Cosine & Naive Retrieval Baseline | `0.036` | Baseline |
 | `56766862` | 2026-10-02 | Early Library Matcher + Basic Tautomer Canonicalization | `0.084` | Exploratory |
 | `56768091` | 2026-10-02 | InChIKey14 Stereochemistry Stripping & Heavy-Atom Hash | `0.122` | Breakthrough |
+| `56841004` | 2026-10-05 | Initial Binned Cosine & Naive Retrieval Baseline | `0.036` | Baseline |
 | `56908536` | 2026-10-07 | Multi-View Spectral Embeddings + Precursor Neutral Loss | `0.173` | Iteration |
-| `57149327` | 2026-10-13 | **Hybrid SOTA v4**: 3-Tier Cascade + Adduct Surrogate | `0.416` | Major Jump |
 | `57060366` | 2026-10-11 | Hybrid SOTA v2: Multi-Seed Analog Graph Propagation | `0.432` | Iteration |
+| `57149327` | 2026-10-13 | **Hybrid SOTA v4**: 3-Tier Cascade + Adduct Surrogate | `0.416` | Major Jump |
+| `57235259` | 2026-10-15 | Dual-Engine FPNet + Forward Model Early Prototype | `0.443` | Iteration |
+| `57243205` | 2026-10-15 | Championship SOTA v7: Neural Forward Simulation Rescoring | `0.446` | Major Jump |
 | `57255523` | 2026-10-16 | Championship SOTA v4: Initial MetFrag-Lite Fragment Integration | `0.435` | Iteration |
 | `57278652` | 2026-10-16 | Championship SOTA v6: Gated PubChem Merge & Popularity Prior | `0.438` | Post-Mortem |
 | `57280615` | 2026-10-16 | Championship SOTA v6.1: Neutral Loss Rescoring Audit | `0.430` | Post-Mortem |
-| `57235259` | 2026-10-15 | Dual-Engine FPNet + Forward Model Early Prototype | `0.443` | Iteration |
-| `57243205` | 2026-10-15 | Championship SOTA v7: Neural Forward Simulation Rescoring | `0.446` | Major Jump |
 | `57294607` | 2026-10-17 | Championship SOTA v7c: Two-Ranker BIO + AFIX Engine Integration | `0.450` | Optimization |
 | `57355271` | 2026-10-18 | Championship SOTA v11.1: Multi-Engine Rank-1 Swap Regression | `0.415` | Forensic Alert |
 | `57386776` | 2026-10-19 | **AlphaMS Apex SOTA**: Reference Library Shields & Stable Anchors | `0.456` | Benchmark Anchor |
 | `57474570` | 2026-10-21 | **CASMI26 Evidence Gap**: N1 Proxy Scoring & Factorial Shortlist | `0.462` | Breakthrough |
 | `57513029` | 2026-10-22 | **CASMI26 Upstream Data 0464**: E006 Factorial + E2R2 Overlay | **`0.464`** | **Peak Verified SOTA** |
 | `57527275` | 2026-10-22 | CASMI26 Sovereign 0465: Rank-4 Hedging Experiment (E2R2 Monotonicity Proof) | `0.463` | Calibration |
-| *Staged* | 2026-10-23 | **CASMI26 Apex v25 UNQ**: Rank-1 Uniqueness Overlay + Full 86400s Budget | *Pending* | Production |
+| — | 2026-10-23 | **CASMI26 Apex v25 UNQ**: Rank-1 Uniqueness Overlay + Full 86400s Budget | — | Archived Experiment |
 
 ---
 
@@ -97,7 +97,7 @@ In CASMI 2026, every test molecule represents a distinct physical entity. Two te
 ---
 
 ## 🛑 Post-Mortem Forensic Archive (Lessons Learned)
-Every major regression was forensically analyzed and codified permanently into our rules (`GEMINI.md` and `LESSONS_LEARNED.md`):
+Every major regression was forensically analyzed and codified permanently in [`LESSONS_LEARNED.md`](./LESSONS_LEARNED.md):
 
 1. **V6 Post-Mortem (0.446 $\to$ 0.438): Popularity Saturation Clamping**
    - Non-linear compression ($8.0 \times \tanh(\text{pop}/8.0)$) artificially elevated obscure decoys over genuine natural products.
@@ -114,27 +114,20 @@ Every major regression was forensically analyzed and codified permanently into o
 
 ## 📂 Repository Navigation
 
-- [`transcripts/`](./transcripts/): **Complete verbatim records of all 15,531 conversation steps and experiments**
-  - [`transcripts/README.md`](./transcripts/README.md): Chronological overview and reading guide.
-  - [`transcripts/chronology/`](./transcripts/chronology/): Chronologically divided markdown volumes (Volume 1 to 4) viewable in GitHub UI.
-  - [`transcripts/FULL_CONVERSATION.md`](./transcripts/FULL_CONVERSATION.md): Full raw conversation log (2.98 MB).
-  - `transcripts/transcript_full.jsonl`: Raw runtime event stream (29.8 MB).
 - [`artifacts/`](./artifacts/): Milestone reports, benchmark evaluations, and master plans produced throughout the competition.
 - [`dist/`](./dist/): Fully self-contained Kaggle submission notebooks:
   - `casmi26_0464/`: The verified **0.464** SOTA notebook (`casmi26-upstream-data-v16.ipynb`).
-  - `casmi26_apex_v25_unq/`: The new production kernel with Rank-1 Uniqueness (`casmi26-apex-v25-unq.ipynb`).
+  - `casmi26_apex_v25_unq/`: Production experiment with Rank-1 Uniqueness (`casmi26-apex-v25-unq.ipynb`).
   - `casmi26_sovereign_0465/`: Sovereign 0465 monotonic experiment.
   - `casmi26_evidence_gap/`: The verified **0.462** kernel.
   - `alphams_apex/`, `alphams_apex_v2/`: AlphaMS Tri-Consensus kernels (**0.456**).
-  - `championship_sota_v1/` to `v12/`: Championship progression history.
+  - `archive/championship_sota*/`: Archived championship progression history (`v1`–`v12`).
 - [`src/`](./src/): Core python modules (tautomer canonicalizer, scoring metrics, feature extractors).
 - [`scripts/`](./scripts/): Validation scripts, Kaggle API output fetchers, diff audits, and candidate analyzers.
-- [`GEMINI.md`](./GEMINI.md): The 12 Championship Problem-Solving Laws, Blacklist, and Physical Invariants.
 - [`LESSONS_LEARNED.md`](./LESSONS_LEARNED.md): Detailed forensic analysis of all historical regressions.
 
 ---
 
 ## 👥 Contributors & Acknowledgements
-- **Lead Researcher & Engineer:** Naghul Pranav K S ([@ksnaghulpranav](https://github.com/ksnaghulpranav))
-- **Autonomous AI Pair Programmer:** Antigravity (Google DeepMind Advanced Agentic Coding)
+- **Lead Researcher & Engineer:** Naghul Pranav K S ([@naghulpranavks](https://github.com/naghulpranavks))
 - **Foundational MS/MS Community Research:** Ahmed Berat Özer (`v4n`, `v7c`, `v25`, `frag_rescore`), Dmitrii Gluzdov (`v4g`, `v16`), prvsiyan (analog graph propagation), flexonafft (evidence gap), and Enveda Biosciences.

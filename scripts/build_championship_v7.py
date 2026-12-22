@@ -301,7 +301,7 @@ def build_v7():
 
     # 3. Create kernel-metadata.json
     metadata = {
-        "id": "antigravity/casmi26-championship-v7",
+        "id": "naghulpranavks/casmi26-championship-v7",
         "title": "CASMI26 Championship SOTA v7",
         "code_file": "casmi26-championship-v7.ipynb",
         "language": "python",

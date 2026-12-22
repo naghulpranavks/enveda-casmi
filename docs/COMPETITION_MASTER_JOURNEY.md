@@ -1,7 +1,7 @@
 # Enveda CASMI 2026: Master Technical Journey & Engineering Compendium
 
 **Competition:** [Enveda CASMI 2026: Molecule ID From Mass Spectra](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra)  
-**Authors:** Naghul Pranav K S ([@ksnaghulpranav](https://github.com/ksnaghulpranav)) & Antigravity (Google DeepMind Advanced Agentic Coding)  
+**Author:** Naghul Pranav K S ([@naghulpranavks](https://github.com/naghulpranavks))  
 **Timeline:** September 28, 2026 – October 23, 2026  
 **Peak Verified Public Benchmark:** **0.464 MRR@25** (Submission `57513029`)  
 **Status:** Top-tier competitive benchmark, reproducible offline Kaggle kernel  
@@ -198,7 +198,7 @@ Every breakthrough in this project was preceded by a severe regression. By foren
 
 ## 8. Phase 5: The 12 Championship Problem-Solving Laws & Rules
 
-Codified permanently in [`GEMINI.md`](../GEMINI.md):
+Codified engineering principles & rules (see [`LESSONS_LEARNED.md`](../LESSONS_LEARNED.md)):
 1. **Zero Hype & Null Score Projections:** The AI is strictly forbidden from quoting target gains (`+0.020`) or using words like "guaranteed." Every proposal must state its failure probability.
 2. **Plain English & Zero Jargon:** Every idea must be explainable in simple physical or logical terms that a non-coder can verify.
 3. **Absolute Human Logical Veto:** The User has unconditional veto power. If an idea feels suspicious, it is killed immediately.
@@ -293,4 +293,4 @@ The final production notebook (`dist/casmi26_apex_v25_unq/casmi26-apex-v25-unq.i
 
 ---
 
-*This document serves as the master technical record of the Enveda CASMI 2026 engineering project. All scripts, notebooks, benchmarks, and complete verbatim dialogues are preserved in this repository.*
+*This document serves as the master technical record of the Enveda CASMI 2026 engineering project. All scripts, notebooks, and benchmarks are preserved in this repository.*
