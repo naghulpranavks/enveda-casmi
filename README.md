@@ -38,6 +38,23 @@ This repository documents the complete end-to-end engineering journey, code impl
 | `57513029` | 2026-10-22 | **CASMI26 Upstream Data 0464**: E006 Factorial + E2R2 Overlay | **`0.464`** | **Peak Verified SOTA** |
 | `57527275` | 2026-10-22 | CASMI26 Sovereign 0465: Rank-4 Hedging Experiment (E2R2 Monotonicity Proof) | `0.463` | Calibration |
 
+### Post-Anchor Research (`0.531` Public Baseline + Sovereign Scorer Overlays)
+
+In December 2026, I built a local validation harness and custom `Sovereign Scorer V2.4–V2.6` neural models on top of reproduced public baselines. These entries are kept strictly separate from the custom `0.036 → 0.464` pipeline milestone above:
+
+| Submission Ref / Artifact | Date | Description & Attribution | Score | Scope / Status |
+|:---:|:---:|:---|:---:|:---|
+| `59192301` | 2026-12-01 | `casmi26-0514-guarded` (`CASMI26 0514 Guarded v1`, adapted from `kozykappa` `0.514` guarded ICE/GL baseline) | `0.514` | Public LB (Reproduced Baseline) |
+| `59550008` | 2026-12-08 | [`casmi26_0531_anchor/`](./dist/casmi26_0531_anchor/) (`CASMI26 0531 Anchor v1`, verbatim private copy of `sanpier/casmi26-lb-0-531-neural-rank-1-swap`, building on `jnliang` `0.526` and `yunlong` `0.527`) | `0.531` | Public LB (Reproduced Public Anchor) |
+| `59613826` | 2026-12-09 | [`casmi26_0531_scorer_v2_c2/`](./dist/casmi26_0531_scorer_v2_c2/) (`CASMI26 0531 Scorer V2.2 C2 v1`, `Sovereign Scorer V2` added as 5th voter in Cell 41 `C2` swap) | `0.527` | Public LB (Regression Test, `-0.004`) |
+| `59627696` | 2026-12-10 | [`casmi26_0531_scorer_v2_vt/`](./dist/casmi26_0531_scorer_v2_vt/) (`CASMI26 0531 Scorer V2.4+V2.5 VT v2`, `Sovereign Scorer V2.4+V2.5` added in Cell 34 `VT` reranker) | `0.524` | Public LB (Regression Test, `-0.007`) |
+| *Local Val* | 2026-12 | [`casmi26_0531_jn4_v2456/`](./dist/casmi26_0531_jn4_v2456/) (Stratum-gated `JN4 + V2.4+V2.5+V2.6` post-Cell-41 Rank 2–25 reranker; see local metrics below) | `0.89273` (local) | Local Validation Only (`200` mols, Not Public LB) |
+
+**Local Validation Findings (`200` Held-Out `enveda-np-examples` Molecules, `casmi26-0531-val-harness` — Local Only, Not Public LB):**
+- **Tautomer-consistent `0.531` baseline** (`scripts/ablate_v2456_on_0531.py`): `0.88981 MRR@25` (`Top1 = 80.50%`, `161/200`, `Top5 = 99.50%`; original raw-key harness report: `0.82631`).
+- **Zero-leakage standalone `Sovereign Scorer V2` (`scripts/test_v2_bce_and_r1.py`, 200 unseen molecules):** `V2.4+V2.5+V2.6` achieves `0.27305` (`raw_dot`, `pos=0.2873`, `dual=0.2750`, `blind=0.1837`) and `0.27483` (`sig_cos`), vs `0.25313` for `V2.4+V2.5`.
+- **Stratum-gated `JN4 + V2.4+V2.5+V2.6` (`scripts/ablate_v2456_on_0531.py`):** Under strict `KEEP1=True` (`lib_max < 0.80`, `weak` untouched, `V2` gated off on `blind` negative-only, `w_v2=0.50`, `w_log=0.31`), local `MRR@25` reaches `0.89273` (`+0.00292`, 95% CI `[+0.00042, +0.00625]`, `4/0 W/L`), with 5-fold OOF `0.89190` (`+0.00208`, `4/1 W/L`); in `scripts/test_v2_bce_and_r1.py`, adding a guarded unanimous Rank-1 swap (`margin >= 0.8, min >= 0.25`) reaches `0.89523` (`+0.00542`, 1 flip).
+
 ---
 
 ## 🏛️ System Architecture
@@ -115,7 +132,10 @@ Every major regression was forensically analyzed and codified permanently in [`L
 
 - [`artifacts/`](./artifacts/): Milestone reports, benchmark evaluations, and master plans produced throughout the competition.
 - [`dist/`](./dist/): Fully self-contained Kaggle submission notebooks:
-  - `casmi26_0531_jn4_v2456/`: Ablation and packaging scripts built on the `0.531` public LB baseline.
+  - `casmi26_0531_anchor/`: Reproduced `0.531` public baseline anchor (`sanpier/casmi26-lb-0-531-neural-rank-1-swap` copy).
+  - `casmi26_0531_scorer_v2_c2/`: Cell 41 `C2` Rank-1 swap overlay testing `Sovereign Scorer V2` as a 5th voter (`0.527` public LB).
+  - `casmi26_0531_scorer_v2_vt/`: Cell 34 `VT` reranker overlay injecting `Sovereign Scorer V2.4+V2.5` (`0.524` public LB).
+  - `casmi26_0531_jn4_v2456/`: Stratum-gated `JN4 + Sovereign Scorer V2.4+V2.5+V2.6` overlay built on the `0.531` baseline (with local ablation and packaging scripts in `scripts/`).
   - `casmi26_0464/`: The verified **0.464** SOTA notebook (`casmi26-upstream-data-v16.ipynb`).
   - `casmi26_apex_v25_unq/`: Offline experiment with Rank-1 Uniqueness (`casmi26-apex-v25-unq.ipynb`).
   - `casmi26_sovereign_0465/`: Sovereign 0465 monotonic experiment.
